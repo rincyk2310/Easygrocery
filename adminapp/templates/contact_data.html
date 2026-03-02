@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Page</title>
+    <!-- Bootstrap CSS (replace with your version if needed) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Page background */
+        body {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        /* Container */
+        .container.my-5 {
+            max-width: 800px;
+        }
+
+        /* Heading */
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        /* Form Card */
+        form.contact-form {
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin: 0 auto;
+        }
+
+        form.contact-form:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Labels */
+        .form-label {
+            color: #1e3c72;
+            font-weight: 600;
+        }
+
+        /* Inputs & Textarea */
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid #1e3c72;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #87CEEB; /* sky blue */
+            box-shadow: 0 0 8px rgba(135,206,235,0.5);
+        }
+
+        /* Button */
+        .btn-primary {
+            background-color: #1e3c72;
+            border-color: #1e3c72;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #87CEEB;
+            border-color: #87CEEB;
+            color: #1e3c72;
+            transform: translateY(-2px);
+        }
+
+        /* Button icon animation */
+        .btn-primary i {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-primary:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 768px) {
+            form.contact-form {
+                padding: 30px 20px;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+   {% extends 'dashboard.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="text-center mb-4">User Contact Messages</h3>
+
+    <table class="table table-bordered table-striped text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>SL No</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Message</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in data %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.name }}</td>
+                <td>{{ i.email }}</td>
+                <td>{{ i.message }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No Contact Messages Found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+
+    <!-- Bootstrap JS (optional, for features like tooltips if needed) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

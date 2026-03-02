@@ -1,0 +1,82 @@
+{% extends 'dashboard.html' %}
+{% block content %}
+
+<h1 class="card-title">Edit Product</h1>
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Edit Product</h4>
+
+            <form class="form-sample" method="post" action="{% url 'update_product' product.id %}" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- Category Dropdown -->
+                <div class="form-group">
+                    <label>Category Name</label>
+                    <select class="form-control" name="categoryname" required>
+                        <option value="">Select Category</option>
+                        {% for cat in categories %}
+                            <option value="{{ cat.id }}" {% if product.categoryname.id == cat.id %}selected{% endif %}>{{ cat.categoryname }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Product Name -->
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text"  name="productname" value="{{ product.productname }}">
+                </div>
+
+                <!-- Price -->
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="text"  name="price" value="{{ product.price }}">
+                </div>
+
+                <!-- Product Image -->
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label">Product Image</label>
+                    <div class="col-sm-9">
+                        <img src="{{ product.productimage.url }}" width="100px" height="100px" alt="Product Image">
+                        <input type="file" name="productimage" >
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="Description" >{{ product.Description }}</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success mr-2">Update</button>
+                <a href="{% url 'view_product' %}" class="btn btn-dark">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+        {% if messages %}
+            {% for msg in messages %}
+                {% if msg.tags == "success" %}
+                    <script>
+                        swal('{{msg}}','','success')
+                    </script>
+                {% elif msg.tags == "warning" %}
+                    <script>
+                        swal('{{msg}}','','warning')
+                    </script>
+                {% elif msg.tags == "error" %}
+                    <script>
+                        swal('{{msg}}','','error')
+                    </script>
+                {% elif msg.tags == "info" %}
+                    <script>
+                        swal('{{msg}}','','info')
+                    </script>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends 'dashboard.html' %}
+{% block content %}
+
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title">Add New Product</h4>
+
+<!--        <form class="forms-sample" method="post" action="{% url 'save_product' %}" enctype="multipart/form-data">-->
+<!--            {% csrf_token %}-->
+
+<!--            <div class="form-group">-->
+<!--                <label>Category Name</label>-->
+<!--                <select class="form-control" name="categoryname">-->
+<!--                    <option value="">Select Category</option> &lt;!&ndash; Empty value to prevent errors &ndash;&gt;-->
+<!--                    {% for cat in categories %}-->
+<!--                        <option value="{{ cat.id }}">{{ cat.categoryname }}</option>-->
+<!--                    {% endfor %}-->
+<!--                </select>-->
+<!--            </div>-->
+
+<!--            <div class="form-group">-->
+<!--                <label>Product Name</label>-->
+<!--                <input type="text" class="form-control" placeholder="Product Name" name="productname">-->
+<!--            </div>-->
+
+<!--            <div class="form-group">-->
+<!--                <label>Price</label>-->
+<!--                <input type="text" class="form-control" placeholder="Price" name="price">-->
+<!--            </div>-->
+
+<!--            <div class="form-group">-->
+<!--                <label>Product Image</label>-->
+<!--                <div class="input-group col-xs-12">-->
+<!--                    <input type="file" class="form-control" placeholder="Upload Image" name="productimage">-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            <div class="form-group">-->
+<!--                <label>Description</label>-->
+<!--                <textarea class="form-control" placeholder="Description" name="Description" rows="4"></textarea>-->
+<!--            </div>-->
+
+<!--            <button type="submit" class="btn btn-primary mr-2">Submit</button>-->
+<!--            <button type="button" class="btn btn-dark">Cancel</button>-->
+<!--        </form>-->
+        <form class="forms-sample" method="post" action="{% url 'save_product' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="form-group">
+        <label>Category Name</label>
+        <select class="form-control" name="category">
+            <option value="">Select Category</option>
+            {% for cat in categories %}
+                <option value="{{ cat.id }}">{{ cat.categoryname }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Product Name</label>
+        <input type="text" class="form-control" placeholder="Product Name" name="productname">
+    </div>
+
+    <div class="form-group">
+        <label>Price</label>
+        <input type="text" class="form-control" placeholder="Price" name="price">
+    </div>
+
+    <div class="form-group">
+        <label>Product Image</label>
+        <div class="input-group col-xs-12">
+            <input type="file" class="form-control" placeholder="Upload Image" name="productimage">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Description</label>
+        <textarea class="form-control" placeholder="Description" name="Description" rows="4"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary mr-2">Submit</button>
+    <button type="button" class="btn btn-dark">Cancel</button>
+</form>
+
+         <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+        {% if messages %}
+            {% for msg in messages %}
+                {% if msg.tags == "success" %}
+                    <script>
+                        swal('{{msg}}','','success')
+                    </script>
+                {% elif msg.tags == "warning" %}
+                    <script>
+                        swal('{{msg}}','','warning')
+                    </script>
+                {% elif msg.tags == "error" %}
+                    <script>
+                        swal('{{msg}}','','error')
+                    </script>
+                {% elif msg.tags == "info" %}
+                    <script>
+                        swal('{{msg}}','','info')
+                    </script>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}
+
+
+
+
+
+
